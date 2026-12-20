@@ -1,0 +1,55 @@
+# Regenerates profile/stats-{light,dark}.svg once a day and commits them if they changed.
+#
+# Setup (once): add a repository secret STATS_TOKEN, a classic personal access token with the
+# `read:user` scope, plus `repo` if private repositories should count towards "Top languages".
+# Private commits are counted only if "Include private contributions on my profile" is on.
+# Without the secret the job falls back to GITHUB_TOKEN and only sees public data.
+
+name: Profile stats
+
+on:
+  schedule:
+    - cron: '17 4 * * *' # daily, 04:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/stats.mjs
+      - .github/workflows/stats.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Render stats cards
+        run: node scripts/stats.mjs
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
+          LOGIN: ${{ github.repository_owner }}
+          EXCLUDE_LANGS: ''
+
+      - name: Commit if changed
+        run: |
+          git add profile/
+          if git diff --cached --quiet; then
+            echo "Stats unchanged."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898733+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: update profile stats'
+          git push
