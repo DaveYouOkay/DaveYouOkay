@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220" role="img" aria-labelledby="title desc">
   <title id="title">GitHub stats for David B.</title>
-  <desc id="desc">Contributions (last year): 114. Commits (last year): 94. Pull requests (last year): 4. Stars on my repos: 0. Contributed to (other repos): 1. Current / longest streak: 7 / 7 days. Top languages: C++ 62.1%, TypeScript 16.4%, Rust 12.6%, Kotlin 3.6%, Makefile 1.4%, Astro 0.8%</desc>
+  <desc id="desc">Contributions (last year): 114. Commits (last year): 94. Pull requests (last year): 4. Stars on my repos: 0. Contributed to (other repos): 1. Current / longest streak: 0 / 7 days. Top languages: C++ 62.1%, TypeScript 16.4%, Rust 12.6%, Kotlin 3.6%, Makefile 1.4%, Astro 0.8%</desc>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <rect x="0.5" y="0.5" width="759" height="219" rx="8" fill="#0d1117" stroke="#30363d"/>
     <text x="30" y="40" fill="#f0f6fc" font-size="18" font-weight="600">GitHub stats</text>
@@ -16,7 +16,7 @@
     <text x="30" y="176" fill="#c9d1d9" font-size="14">Contributed to (other repos)</text>
     <text x="360" y="176" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="end">1</text>
     <text x="30" y="200" fill="#c9d1d9" font-size="14">Current / longest streak</text>
-    <text x="360" y="200" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="end">7 / 7 days</text>
+    <text x="360" y="200" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="end">0 / 7 days</text>
     <clipPath id="bar"><rect x="400" y="70" width="330" height="10" rx="5"/></clipPath>
     <rect x="400" y="70" width="330" height="10" rx="5" fill="#21262d"/>
     <g clip-path="url(#bar)"><rect x="400.0" y="70" width="204.9" height="10" fill="#f34b7d"/><rect x="604.9" y="70" width="54.0" height="10" fill="#3178c6"/><rect x="658.9" y="70" width="41.7" height="10" fill="#dea584"/><rect x="700.6" y="70" width="11.9" height="10" fill="#A97BFF"/><rect x="712.5" y="70" width="4.5" height="10" fill="#427819"/><rect x="717.0" y="70" width="2.6" height="10" fill="#ff5a03"/></g>
